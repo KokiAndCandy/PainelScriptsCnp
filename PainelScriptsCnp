@@ -1,0 +1,1483 @@
+Players = game:GetService("Players")
+
+local SoundService = game:GetService("SoundService")
+
+local RunService = game:GetService("RunService")
+
+local UserInputService = game:GetService("UserInputService")
+
+local NetworkSettings = settings():GetService("NetworkSettings")
+
+local Lighting = game:GetService("Lighting")
+
+
+
+local player = Players.LocalPlayer
+
+local playerGui = player:WaitForChild("PlayerGui")
+
+
+
+-- Cores Padrão para os Botões
+
+local COLOR_DESATIVADO = Color3.fromRGB(200, 50, 50)  -- Vermelho
+
+local COLOR_ATIVADO = Color3.fromRGB(46, 139, 87)     -- Verde
+
+
+
+-- 1. Criação do ScreenGui principal
+
+local screenGui = Instance.new("ScreenGui")
+
+screenGui.Name = "ControlPanelGui"
+
+screenGui.ResetOnSpawn = false
+
+screenGui.Parent = playerGui
+
+
+
+-- 2. Janela Única do Painel de Scripts (Nasce no CENTRO e é ARRASTÁVEL)
+
+local mainFrame = Instance.new("Frame")
+
+mainFrame.Name = "MainFrame"
+
+mainFrame.Size = UDim2.new(0, 220, 0, 395)
+
+mainFrame.Position = UDim2.new(0.5, -110, 0.5, -197)
+
+mainFrame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+
+mainFrame.Active = true
+
+mainFrame.Draggable = true
+
+mainFrame.ClipsDescendants = true
+
+mainFrame.Parent = screenGui
+
+
+
+local frameCorner = Instance.new("UICorner")
+
+frameCorner.CornerRadius = UDim.new(0, 10)
+
+frameCorner.Parent = mainFrame
+
+
+
+-- Cabeçalho / Título do Painel
+
+local title = Instance.new("TextLabel")
+
+title.Name = "Title"
+
+title.Size = UDim2.new(1, -35, 0, 35)
+
+title.Position = UDim2.new(0, 10, 0, 0)
+
+title.BackgroundTransparency = 1
+
+title.Text = "Painel Scripts CNP @yt4wzxk"
+
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+title.Font = Enum.Font.SourceSansBold
+
+title.TextSize = 16
+
+title.TextXAlignment = Enum.TextXAlignment.Left
+
+title.Parent = mainFrame
+
+
+
+-- Botão de Minimizar / Expandir ("-" / "+")
+
+local minimizeBtn = Instance.new("TextButton")
+
+minimizeBtn.Name = "MinimizeButton"
+
+minimizeBtn.Size = UDim2.new(0, 25, 0, 25)
+
+minimizeBtn.Position = UDim2.new(1, -30, 0, 5)
+
+minimizeBtn.BackgroundColor3 = COLOR_DESATIVADO
+
+minimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+minimizeBtn.Text = "-"
+
+minimizeBtn.Font = Enum.Font.SourceSansBold
+
+minimizeBtn.TextSize = 18
+
+minimizeBtn.Parent = mainFrame
+
+
+
+local minCorner = Instance.new("UICorner")
+
+minCorner.CornerRadius = UDim.new(0, 6)
+
+minCorner.Parent = minimizeBtn
+
+
+
+-- 3. Conteúdo dos Scripts (Área dos Botões)
+
+local contentFrame = Instance.new("Frame")
+
+contentFrame.Name = "ContentFrame"
+
+contentFrame.Size = UDim2.new(1, 0, 1, -35)
+
+contentFrame.Position = UDim2.new(0, 0, 0, 35)
+
+contentFrame.BackgroundTransparency = 1
+
+contentFrame.Parent = mainFrame
+
+
+
+-- Botão 1: Old Animation
+
+local btnOldAnim = Instance.new("TextButton")
+
+btnOldAnim.Name = "BtnOldAnim"
+
+btnOldAnim.Size = UDim2.new(0.88, 0, 0, 35)
+
+btnOldAnim.Position = UDim2.new(0.06, 0, 0, 5)
+
+btnOldAnim.BackgroundColor3 = COLOR_DESATIVADO
+
+btnOldAnim.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+btnOldAnim.Text = "Old Animation: Desativado"
+
+btnOldAnim.Font = Enum.Font.SourceSans
+
+btnOldAnim.TextSize = 15
+
+btnOldAnim.Parent = contentFrame
+
+
+
+local animCorner = Instance.new("UICorner")
+
+animCorner.CornerRadius = UDim.new(0, 6)
+
+animCorner.Parent = btnOldAnim
+
+
+
+-- Botão 2: Speed
+
+local btnSpeed = Instance.new("TextButton")
+
+btnSpeed.Name = "BtnSpeed"
+
+btnSpeed.Size = UDim2.new(0.88, 0, 0, 35)
+
+btnSpeed.Position = UDim2.new(0.06, 0, 0, 48)
+
+btnSpeed.BackgroundColor3 = COLOR_DESATIVADO
+
+btnSpeed.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+btnSpeed.Text = "Speed: Desativado"
+
+btnSpeed.Font = Enum.Font.SourceSans
+
+btnSpeed.TextSize = 15
+
+btnSpeed.Parent = contentFrame
+
+
+
+local speedCorner = Instance.new("UICorner")
+
+speedCorner.CornerRadius = UDim.new(0, 6)
+
+speedCorner.Parent = btnSpeed
+
+
+
+-- Botão 3: Sound Gun Equip
+
+local btnSoundGun = Instance.new("TextButton")
+
+btnSoundGun.Name = "BtnSoundGun"
+
+btnSoundGun.Size = UDim2.new(0.88, 0, 0, 35)
+
+btnSoundGun.Position = UDim2.new(0.06, 0, 0, 91)
+
+btnSoundGun.BackgroundColor3 = COLOR_DESATIVADO
+
+btnSoundGun.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+btnSoundGun.Text = "Sound Gun: Desativado"
+
+btnSoundGun.Font = Enum.Font.SourceSans
+
+btnSoundGun.TextSize = 15
+
+btnSoundGun.Parent = contentFrame
+
+
+
+local soundCorner = Instance.new("UICorner")
+
+soundCorner.CornerRadius = UDim.new(0, 6)
+
+soundCorner.Parent = btnSoundGun
+
+
+
+-- Botão 4: Old Shift
+
+local btnOldShift = Instance.new("TextButton")
+
+btnOldShift.Name = "BtnOldShift"
+
+btnOldShift.Size = UDim2.new(0.88, 0, 0, 35)
+
+btnOldShift.Position = UDim2.new(0.06, 0, 0, 134)
+
+btnOldShift.BackgroundColor3 = COLOR_DESATIVADO
+
+btnOldShift.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+btnOldShift.Text = "Old Shift: Desativado"
+
+btnOldShift.Font = Enum.Font.SourceSans
+
+btnOldShift.TextSize = 15
+
+btnOldShift.Parent = contentFrame
+
+
+
+local shiftCorner = Instance.new("UICorner")
+
+shiftCorner.CornerRadius = UDim.new(0, 6)
+
+shiftCorner.Parent = btnOldShift
+
+
+
+-- Botão 5: Camera Old
+
+local btnCameraOld = Instance.new("TextButton")
+
+btnCameraOld.Name = "BtnCameraOld"
+
+btnCameraOld.Size = UDim2.new(0.88, 0, 0, 35)
+
+btnCameraOld.Position = UDim2.new(0.06, 0, 0, 177)
+
+btnCameraOld.BackgroundColor3 = COLOR_DESATIVADO
+
+btnCameraOld.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+btnCameraOld.Text = "Camera Old: Desativado"
+
+btnCameraOld.Font = Enum.Font.SourceSans
+
+btnCameraOld.TextSize = 15
+
+btnCameraOld.Parent = contentFrame
+
+
+
+local cameraCorner = Instance.new("UICorner")
+
+cameraCorner.CornerRadius = UDim.new(0, 6)
+
+cameraCorner.Parent = btnCameraOld
+
+
+
+-- Botão 6: Confete
+
+local btnConfete = Instance.new("TextButton")
+
+btnConfete.Name = "BtnConfete"
+
+btnConfete.Size = UDim2.new(0.88, 0, 0, 35)
+
+btnConfete.Position = UDim2.new(0.06, 0, 0, 220)
+
+btnConfete.BackgroundColor3 = COLOR_DESATIVADO
+
+btnConfete.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+btnConfete.Text = "Confete: Desativado"
+
+btnConfete.Font = Enum.Font.SourceSans
+
+btnConfete.TextSize = 15
+
+btnConfete.Parent = contentFrame
+
+
+
+local confeteCorner = Instance.new("UICorner")
+
+confeteCorner.CornerRadius = UDim.new(0, 6)
+
+confeteCorner.Parent = btnConfete
+
+
+
+-- Botão 7: Anti Gun Animation (SUBSTITUI O ANTI VOID)
+
+local btnAntiGun = Instance.new("TextButton")
+
+btnAntiGun.Name = "BtnAntiGun"
+
+btnAntiGun.Size = UDim2.new(0.88, 0, 0, 35)
+
+btnAntiGun.Position = UDim2.new(0.06, 0, 0, 263)
+
+btnAntiGun.BackgroundColor3 = COLOR_DESATIVADO
+
+btnAntiGun.TextColor3 = Color3.fromRGB(255, 255, 255)
+
+btnAntiGun.Text = "Anti Gun Anim: Desativado"
+
+btnAntiGun.Font = Enum.Font.SourceSans
+
+btnAntiGun.TextSize = 15
+
+btnAntiGun.Parent = contentFrame
+
+
+
+local antiGunCorner = Instance.new("UICorner")
+
+antiGunCorner.CornerRadius = UDim.new(0, 6)
+
+antiGunCorner.Parent = btnAntiGun
+
+
+
+---------------------------------------------------------
+
+-- LÓGICA DE MINIMIZAR / EXPANDIR O PAINEL
+
+---------------------------------------------------------
+
+
+
+local minimizado = false
+
+
+
+minimizeBtn.MouseButton1Click:Connect(function()
+
+    minimizado = not minimizado
+
+    if minimizado then
+
+        contentFrame.Visible = false
+
+        mainFrame.Size = UDim2.new(0, 220, 0, 35)
+
+        minimizeBtn.Text = "+"
+
+        minimizeBtn.BackgroundColor3 = COLOR_ATIVADO
+
+    else
+
+        contentFrame.Visible = true
+
+        mainFrame.Size = UDim2.new(0, 220, 0, 305)
+
+        minimizeBtn.Text = "-"
+
+        minimizeBtn.BackgroundColor3 = COLOR_DESATIVADO
+
+    end
+
+end)
+
+
+
+---------------------------------------------------------
+
+-- LÓGICA DO BOTÃO 1: OLD ANIMATION (TOGGLE)
+
+---------------------------------------------------------
+
+
+
+local oldAnimAtivado = false
+
+
+
+btnOldAnim.MouseButton1Click:Connect(function()
+
+    oldAnimAtivado = not oldAnimAtivado
+
+
+
+    if oldAnimAtivado then
+
+        game.Workspace.Retargeting = Enum.AnimatorRetargetingMode.Disabled
+
+        btnOldAnim.Text = "Old Animation: Ativado"
+
+        btnOldAnim.BackgroundColor3 = COLOR_ATIVADO
+
+    else
+
+        game.Workspace.Retargeting = Enum.AnimatorRetargetingMode.Default
+
+        btnOldAnim.Text = "Old Animation: Desativado"
+
+        btnOldAnim.BackgroundColor3 = COLOR_DESATIVADO
+
+    end
+
+end)
+
+
+
+---------------------------------------------------------
+
+-- LÓGICA DO BOTÃO 2: SPEED (TOGGLE) - VELOCIDADE REDUZIDA
+
+---------------------------------------------------------
+
+
+
+local speedAtivado = false
+
+local speedConnections = {}
+
+
+
+local itensBalao = {
+
+    WaterBalloon2024 = true,
+
+    SnowballToy2020 = true,
+
+    IceCream = true
+
+}
+
+
+
+local function aplicarSistemaSpeed(character)
+
+    local humanoid = character:WaitForChild("Humanoid")
+
+    local rootPart = character:WaitForChild("HumanoidRootPart")
+
+   
+
+    if character:FindFirstChild("GlitchPart") then
+
+        character.GlitchPart:Destroy()
+
+    end
+
+   
+
+    local glitchPart = Instance.new("Part")
+
+    glitchPart.Name = "GlitchPart"
+
+    glitchPart.Size = Vector3.new(2, 2, 2)
+
+    glitchPart.Transparency = 1
+
+    glitchPart.CanCollide = false
+
+    glitchPart.CanTouch = false
+
+    glitchPart.CanQuery = false
+
+    glitchPart.Parent = character
+
+   
+
+    local weld = Instance.new("Weld")
+
+    weld.Part0 = rootPart
+
+    weld.Part1 = glitchPart
+
+    weld.Parent = glitchPart
+
+   
+
+    local function setOffset(z)
+
+        weld.C0 = CFrame.new(0, 0, z)
+
+    end
+
+   
+
+    local emoteAtual = nil
+
+    local efeitoAtivo = false
+
+    local offsetAtual = 0
+
+    local toolAtual = nil
+
+    local modoEscalada = false
+
+    local aguardandoMudancaTool = false
+
+    local terminouComTool = false
+
+
+
+    -- 🔥 VALORES DE VELOCIDADE MAIS BAIXOS 🔥
+
+    local VELOCIDADE_NORMAL = 5       
+
+    local VELOCIDADE_FORTE = 8        
+
+    local VELOCIDADE_ESCALADA = 8     
+
+    local OFFSET_ITEM_NORMAL = 5      
+
+    local OFFSET_ITEM_FORTE = 10      
+
+
+
+    local emotes = {
+
+        ["http://www.roblox.com/asset/?id=15609995579"] = "normal",
+
+        ["rbxassetid://15609995579"] = "normal",
+
+        ["rbxassetid://107481557610007"] = "forte"
+
+    }
+
+
+
+    local function ativar(offset)
+
+        efeitoAtivo = true
+
+        offsetAtual = offset
+
+        glitchPart.Transparency = 1
+
+        setOffset(offset)
+
+    end
+
+
+
+    local function desativar()
+
+        efeitoAtivo = false
+
+        modoEscalada = false
+
+        offsetAtual = 0
+
+        aguardandoMudancaTool = false
+
+        terminouComTool = false
+
+        glitchPart.Transparency = 1
+
+        setOffset(0)
+
+    end
+
+
+
+    local c1 = humanoid.AnimationPlayed:Connect(function(track)
+
+        if track.Animation then
+
+            local tipo = emotes[track.Animation.AnimationId]
+
+            if tipo then
+
+                emoteAtual = tipo
+
+                offsetAtual = 0
+
+                aguardandoMudancaTool = false
+
+                terminouComTool = false
+
+                track.Stopped:Connect(function()
+
+                    emoteAtual = nil
+
+                    aguardandoMudancaTool = true
+
+                    terminouComTool = toolAtual ~= nil
+
+                end)
+
+            end
+
+        end
+
+    end)
+
+
+
+    local c2 = character.ChildRemoved:Connect(function(obj)
+
+        if itensBalao[obj.Name] then
+
+            if emoteAtual == "normal" then
+
+                offsetAtual = OFFSET_ITEM_NORMAL
+
+            elseif emoteAtual == "forte" then
+
+                offsetAtual = OFFSET_ITEM_FORTE
+
+            end
+
+
+
+            if efeitoAtivo then
+
+                setOffset(offsetAtual)
+
+            end
+
+        end
+
+
+
+        if obj:IsA("Tool") then
+
+            if obj == toolAtual then
+
+                toolAtual = nil
+
+                if aguardandoMudancaTool and terminouComTool then
+
+                    aguardandoMudancaTool = false
+
+                    terminouComTool = false
+
+                    desativar()
+
+                elseif not emoteAtual and not itensBalao[obj.Name] then
+
+                    desativar()
+
+                end
+
+            end
+
+        end
+
+    end)
+
+
+
+    local c3 = character.ChildAdded:Connect(function(obj)
+
+        if obj:IsA("Tool") then
+
+            toolAtual = obj
+
+            if aguardandoMudancaTool and not terminouComTool then
+
+                aguardandoMudancaTool = false
+
+                desativar()
+
+                return
+
+            end
+
+
+
+            local escalando = humanoid:GetState() == Enum.HumanoidStateType.Climbing
+
+            if escalando then
+
+                modoEscalada = true
+
+                efeitoAtivo = true
+
+                setOffset(VELOCIDADE_ESCALADA)
+
+            elseif emoteAtual == "normal" then
+
+                if offsetAtual > 0 then
+
+                    ativar(offsetAtual)
+
+                else
+
+                    ativar(VELOCIDADE_NORMAL)
+
+                end
+
+            elseif emoteAtual == "forte" then
+
+                if offsetAtual > 0 then
+
+                    ativar(offsetAtual)
+
+                else
+
+                    ativar(VELOCIDADE_FORTE)
+
+                end
+
+            end
+
+        end
+
+    end)
+
+
+
+    table.insert(speedConnections, c1)
+
+    table.insert(speedConnections, c2)
+
+    table.insert(speedConnections, c3)
+
+
+
+    task.spawn(function()
+
+        while character.Parent and speedAtivado do
+
+            task.wait(0.05)
+
+            if efeitoAtivo then
+
+                if modoEscalada then
+
+                    setOffset(VELOCIDADE_ESCALADA)
+
+                else
+
+                    setOffset(offsetAtual)
+
+                end
+
+            end
+
+        end
+
+    end)
+
+end
+
+
+
+local speedCharConnection = nil
+
+
+
+btnSpeed.MouseButton1Click:Connect(function()
+
+    speedAtivado = not speedAtivado
+
+
+
+    if speedAtivado then
+
+        btnSpeed.Text = "Speed: Ativado"
+
+        btnSpeed.BackgroundColor3 = COLOR_ATIVADO
+
+
+
+        if player.Character then
+
+            aplicarSistemaSpeed(player.Character)
+
+        end
+
+        speedCharConnection = player.CharacterAdded:Connect(aplicarSistemaSpeed)
+
+    else
+
+        btnSpeed.Text = "Speed: Desativado"
+
+        btnSpeed.BackgroundColor3 = COLOR_DESATIVADO
+
+
+
+        if speedCharConnection then
+
+            speedCharConnection:Disconnect()
+
+            speedCharConnection = nil
+
+        end
+
+
+
+        for _, conn in ipairs(speedConnections) do
+
+            conn:Disconnect()
+
+        end
+
+        table.clear(speedConnections)
+
+
+
+        if player.Character and player.Character:FindFirstChild("GlitchPart") then
+
+            player.Character.GlitchPart:Destroy()
+
+        end
+
+    end
+
+end)
+
+
+
+---------------------------------------------------------
+
+-- LÓGICA DO BOTÃO 3: SOUND GUN EQUIP (TOGGLE)
+
+---------------------------------------------------------
+
+
+
+local soundGunAtivado = false
+
+local gunConnections = {}
+
+local actionSound = nil
+
+local gunCharConnection = nil
+
+
+
+local SOUND_ID = "rbxassetid://6968135315"
+
+local TARGET_TOOL_NAME = "Gun"
+
+local COOLDOWN_DURATION = 2
+
+
+
+local function setupGunSystem(character)
+
+    if not soundGunAtivado then return end
+
+
+
+    local humanoid = character:WaitForChild("Humanoid", 10)
+
+    local animator = humanoid and humanoid:WaitForChild("Animator", 10)
+
+    local lastUnequippedTime = 0
+
+
+
+    if animator then
+
+        local c1 = animator.AnimationPlayed:Connect(function(track)
+
+            local tool = character:FindFirstChildOfClass("Tool")
+
+            local isHoldingGun = (tool and tool.Name == TARGET_TOOL_NAME)
+
+            local timeSinceUnequip = os.clock() - lastUnequippedTime
+
+            local withinCooldown = timeSinceUnequip <= COOLDOWN_DURATION
+
+
+
+            if isHoldingGun or withinCooldown then
+
+                if track.Priority == Enum.AnimationPriority.Action then
+
+                    track:Stop()
+
+                end
+
+            end
+
+        end)
+
+        table.insert(gunConnections, c1)
+
+    end
+
+
+
+    local c2 = character.ChildAdded:Connect(function(child)
+
+        if child:IsA("Tool") and child.Name == TARGET_TOOL_NAME then
+
+            if actionSound then actionSound:Play() end
+
+        end
+
+    end)
+
+
+
+    local c3 = character.ChildRemoved:Connect(function(child)
+
+        if child:IsA("Tool") and child.Name == TARGET_TOOL_NAME then
+
+            if actionSound then actionSound:Play() end
+
+            lastUnequippedTime = os.clock()
+
+        end
+
+    end)
+
+
+
+    table.insert(gunConnections, c2)
+
+    table.insert(gunConnections, c3)
+
+end
+
+
+
+btnSoundGun.MouseButton1Click:Connect(function()
+
+    soundGunAtivado = not soundGunAtivado
+
+
+
+    if soundGunAtivado then
+
+        btnSoundGun.Text = "Sound Gun: Ativado"
+
+        btnSoundGun.BackgroundColor3 = COLOR_ATIVADO
+
+
+
+        if not actionSound then
+
+            actionSound = Instance.new("Sound")
+
+            actionSound.SoundId = SOUND_ID
+
+            actionSound.Volume = 1
+
+            actionSound.Parent = SoundService
+
+        end
+
+
+
+        if player.Character then
+
+            setupGunSystem(player.Character)
+
+        end
+
+        gunCharConnection = player.CharacterAdded:Connect(setupGunSystem)
+
+    else
+
+        btnSoundGun.Text = "Sound Gun: Desativado"
+
+        btnSoundGun.BackgroundColor3 = COLOR_DESATIVADO
+
+
+
+        if gunCharConnection then
+
+            gunCharConnection:Disconnect()
+
+            gunCharConnection = nil
+
+        end
+
+
+
+        for _, conn in ipairs(gunConnections) do
+
+            conn:Disconnect()
+
+        end
+
+        table.clear(gunConnections)
+
+
+
+        if actionSound then
+
+            actionSound:Destroy()
+
+            actionSound = nil
+
+        end
+
+    end
+
+end)
+
+
+
+---------------------------------------------------------
+
+-- LÓGICA DO BOTÃO 4: OLD SHIFT (TOGGLE)
+
+---------------------------------------------------------
+
+
+
+local oldShiftAtivado = false
+
+local conexaoShift = nil
+
+local isShiftLocked = false
+
+local shiftOffset = Vector3.new(0.9, 1.1, 0)
+
+local normalOffset = Vector3.new(0, 0, 0)
+
+
+
+local function desativarShift()
+
+    if conexaoShift then
+
+        conexaoShift:Disconnect()
+
+        conexaoShift = nil
+
+    end
+
+    isShiftLocked = false
+
+    if player.Character and player.Character:FindFirstChild("Humanoid") then
+
+        player.Character.Humanoid.CameraOffset = normalOffset
+
+    end
+
+end
+
+
+
+local function ativarShift()
+
+    desativarShift()
+
+    conexaoShift = RunService.RenderStepped:Connect(function()
+
+        if not player.Character or not player.Character:FindFirstChild("Humanoid") then return end
+
+        local humanoid = player.Character.Humanoid
+
+
+
+        if UserInputService.MouseBehavior == Enum.MouseBehavior.LockCenter then
+
+            if not isShiftLocked then
+
+                isShiftLocked = true
+
+                humanoid.CameraOffset = shiftOffset
+
+            end
+
+        else
+
+            if isShiftLocked then
+
+                isShiftLocked = false
+
+                humanoid.CameraOffset = normalOffset
+
+            end
+
+        end
+
+    end)
+
+end
+
+
+
+btnOldShift.MouseButton1Click:Connect(function()
+
+    oldShiftAtivado = not oldShiftAtivado
+
+
+
+    if oldShiftAtivado then
+
+        btnOldShift.Text = "Old Shift: Ativado"
+
+        btnOldShift.BackgroundColor3 = COLOR_ATIVADO
+
+        ativarShift()
+
+    else
+
+        btnOldShift.Text = "Old Shift: Desativado"
+
+        btnOldShift.BackgroundColor3 = COLOR_DESATIVADO
+
+        desativarShift()
+
+    end
+
+end)
+
+
+
+player.CharacterAdded:Connect(function(char)
+
+    if oldShiftAtivado then
+
+        task.wait(0.1)
+
+        ativarShift()
+
+    end
+
+end)
+
+
+
+---------------------------------------------------------
+
+-- LÓGICA DO BOTÃO 5: CAMERA OLD (TOGGLE)
+
+---------------------------------------------------------
+
+
+
+local cameraOldAtivado = false
+
+local conexaoCamera = nil
+
+local camera = workspace.CurrentCamera
+
+local alturaCamera = 0.3
+
+
+
+local function isFirstPerson()
+
+    return (camera.Focus.Position - camera.CFrame.Position).Magnitude < 1
+
+end
+
+
+
+btnCameraOld.MouseButton1Click:Connect(function()
+
+    cameraOldAtivado = not cameraOldAtivado
+
+
+
+    if cameraOldAtivado then
+
+        btnCameraOld.Text = "Camera Old: Ativado"
+
+        btnCameraOld.BackgroundColor3 = COLOR_ATIVADO
+
+
+
+        conexaoCamera = RunService.RenderStepped:Connect(function()
+
+            if not isFirstPerson() then
+
+                local cf = camera.CFrame
+
+                camera.CFrame = cf + Vector3.new(0, alturaCamera, 0)
+
+            end
+
+        end)
+
+    else
+
+        btnCameraOld.Text = "Camera Old: Desativado"
+
+        btnCameraOld.BackgroundColor3 = COLOR_DESATIVADO
+
+
+
+        if conexaoCamera then
+
+            conexaoCamera:Disconnect()
+
+            conexaoCamera = nil
+
+        end
+
+    end
+
+end)
+
+
+
+---------------------------------------------------------
+
+-- LÓGICA DO BOTÃO 6: CONFETE / SIMULADOR LAG (TOGGLE)
+
+---------------------------------------------------------
+
+
+
+local confeteAtivado = false
+
+local LAG_DURATION = 1.5
+
+local REPLICATION_LAG = 5.0
+
+
+
+local function simulateLag()
+
+    if not confeteAtivado then return end
+
+
+
+    pcall(function()
+
+        NetworkSettings.IncomingReplicationLag = REPLICATION_LAG
+
+        NetworkSettings.OutgoingReplicationLag = REPLICATION_LAG
+
+    end)
+
+
+
+    local start = tick()
+
+    local connection
+
+    connection = RunService.RenderStepped:Connect(function()
+
+        if tick() - start < LAG_DURATION then
+
+            task.wait(math.random(0.05, 0.15))
+
+        else
+
+            connection:Disconnect()
+
+        end
+
+    end)
+
+
+
+    task.delay(LAG_DURATION, function()
+
+        pcall(function()
+
+            NetworkSettings.IncomingReplicationLag = 0
+
+            NetworkSettings.OutgoingReplicationLag = 0
+
+        end)
+
+    end)
+
+end
+
+
+
+local function monitorCharacter(char)
+
+    local hum = char:WaitForChild("Humanoid", 5)
+
+    if not hum then return end
+
+    hum.Died:Connect(function()
+
+        simulateLag()
+
+    end)
+
+end
+
+
+
+for _, plr in ipairs(Players:GetPlayers()) do
+
+    if plr.Character then
+
+        monitorCharacter(plr.Character)
+
+    end
+
+    plr.CharacterAdded:Connect(monitorCharacter)
+
+end
+
+
+
+Players.PlayerAdded:Connect(function(plr)
+
+    plr.CharacterAdded:Connect(monitorCharacter)
+
+end)
+
+
+
+local function toggleConfete()
+
+    confeteAtivado = not confeteAtivado
+
+
+
+    if confeteAtivado then
+
+        btnConfete.Text = "Confete: Ativado"
+
+        btnConfete.BackgroundColor3 = COLOR_ATIVADO
+
+    else
+
+        btnConfete.Text = "Confete: Desativado"
+
+        btnConfete.BackgroundColor3 = COLOR_DESATIVADO
+
+        pcall(function()
+
+            NetworkSettings.IncomingReplicationLag = 0
+
+            NetworkSettings.OutgoingReplicationLag = 0
+
+        end)
+
+    end
+
+end
+
+
+
+btnConfete.MouseButton1Click:Connect(toggleConfete)
+
+
+
+-- Suporte para alternar com a tecla Y
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+
+    if gameProcessed then return end
+
+    if input.KeyCode == Enum.KeyCode.Y then
+
+        toggleConfete()
+
+    end
+
+end)
+
+
+
+---------------------------------------------------------
+
+-- LÓGICA DO BOTÃO 7: ANTI GUN ANIMATION (SUBSTITUI O VOID)
+
+---------------------------------------------------------
+
+
+
+local antiGunAtivado = false
+
+local antiGunConnection = nil
+
+
+
+local function setupAntiGun(character)
+
+    local humanoid = character:WaitForChild("Humanoid")
+
+    local animator = humanoid:WaitForChild("Animator")
+
+
+
+    if antiGunConnection then
+
+        antiGunConnection:Disconnect()
+
+    end
+
+
+
+    antiGunConnection = animator.AnimationPlayed:Connect(function(track)
+
+        if antiGunAtivado and track.Priority == Enum.AnimationPriority.Action then
+
+            track:Stop()
+
+        end
+
+    end)
+
+end
+
+
+
+btnAntiGun.MouseButton1Click:Connect(function()
+
+    antiGunAtivado = not antiGunAtivado
+
+
+
+    if antiGunAtivado then
+
+        btnAntiGun.Text = "Anti Gun Anim: Ativado"
+
+        btnAntiGun.BackgroundColor3 = COLOR_ATIVADO
+
+        print("🔫 ANTI GUN ANIMATION ATIVADO!")
+
+
+
+        if player.Character then
+
+            setupAntiGun(player.Character)
+
+        end
+
+        player.CharacterAdded:Connect(setupAntiGun)
+
+    else
+
+        btnAntiGun.Text = "Anti Gun Anim: Desativado"
+
+        btnAntiGun.BackgroundColor3 = COLOR_DESATIVADO
+
+        print("🔫 ANTI GUN ANIMATION DESATIVADO!")
+
+
+
+        if antiGunConnection then
+
+            antiGunConnection:Disconnect()
+
+            antiGunConnection = nil
+
+        end
+
+    end
+
+end)
